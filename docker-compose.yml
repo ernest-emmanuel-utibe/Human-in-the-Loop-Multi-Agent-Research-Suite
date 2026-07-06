@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  agent-suite:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SERPER_API_KEY=${SERPER_API_KEY}
+      - OPENAI_MODEL_NAME=${OPENAI_MODEL_NAME}
+    stdin_open: true # Allows interactive human-in-the-loop CLI entry
+    tty: true        # Enables terminal formatting inside Docker container
